@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BK Technologies | Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071326;color:#f4f8ff;font:15px Arial,sans-serif}
+.wrap{max-width:1100px;margin:45px auto;padding:0 18px}.panel{background:#0e2038;border:1px solid #29415f;border-radius:14px;padding:24px;margin-bottom:20px}
+h1,h2{margin-top:0}p,.muted{color:#a9b9cf}input{width:100%;padding:13px;margin:7px 0 14px;border-radius:8px;border:1px solid #29415f;background:#08172a;color:white}
+button,.link{background:#2588ee;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button.danger{background:#9d3447}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:12px;border-bottom:1px solid #29415f;vertical-align:top}th{color:#58d5ef}
+.tablewrap{overflow:auto}.hidden{display:none}.msg{min-height:22px;color:#58d5ef}.small{font-size:12px;color:#a9b9cf}
+</style></head>
+<body><main class="wrap">
+<div class="row"><div><h1>BK Technologies Admin</h1><p>Website enquiry management</p></div><a class="link" href="/">Back to website</a></div>
+<section id="login" class="panel" style="max-width:430px;margin:35px auto">
+<h2>Admin login</h2><form id="loginForm"><label>Username</label><input id="username" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Log in</button><p id="loginMsg" class="msg"></p></form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel row"><div><h2 style="margin:0">Enquiries <span id="total" class="small"></span></h2><p class="small">Latest customer requests appear first.</p></div><div><button id="refresh">Refresh</button> <button id="export">Export CSV</button> <button id="logout" class="danger">Log out</button></div></div>
+<div class="panel tablewrap"><table><thead><tr><th>ID / Date</th><th>Customer</th><th>Contact</th><th>Service / Budget</th><th>Message</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" class="muted hidden">No enquiries yet.</p></div>
+</section></main>
+<script>
+const loginBox=document.getElementById('login'), dash=document.getElementById('dashboard');
+const msg=document.getElementById('loginMsg');
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.detail||'Request failed');return d}
+function showDashboard(){loginBox.classList.add('hidden');dash.classList.remove('hidden');load()}
+function showLogin(){dash.classList.add('hidden');loginBox.classList.remove('hidden')}
+async function check(){try{await api('/api/admin/me');showDashboard()}catch{showLogin()}}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Signing in...';try{await api('/api/admin/session',{method:'POST',body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});document.getElementById('password').value='';showDashboard()}catch(err){msg.textContent=err.message}});
+async function load(){try{const d=await api('/api/admin/enquiries');document.getElementById('total').textContent=`(${d.total} total)`;const tbody=document.getElementById('rows');tbody.replaceChildren();document.getElementById('empty').classList.toggle('hidden',d.items.length!==0);for(const x of d.items){const tr=document.createElement('tr');const vals=[`#${x.id}\n${new Date(x.created_at).toLocaleString()}`,`${x.name}\n${x.business||''}`,`${x.email}\n${x.phone||''}`,`${x.service}\n${x.budget||''}`,x.message];for(const v of vals){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}const td=document.createElement('td'),b=document.createElement('button');b.textContent='Delete';b.className='danger';b.onclick=async()=>{if(confirm(`Delete enquiry #${x.id}?`)){try{await api('/api/admin/enquiries/'+x.id,{method:'DELETE'});load()}catch(e){alert(e.message)}}};td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr)}}catch(e){if(e.message.includes('log in')||e.message.includes('expired'))showLogin();else alert(e.message)}}
+document.getElementById('refresh').onclick=load;
+document.getElementById('export').onclick=()=>{window.location='/api/admin/export'};
+document.getElementById('logout').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST'})}finally{showLogin()}};
+check();
+</script></body></html>

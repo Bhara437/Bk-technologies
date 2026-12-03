@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BK Technologies delivers web development, IT solutions, IoT, software development, automation and cybersecurity services.">
+  <meta name="theme-color" content="#081426">
+  <title>BK Technologies | Technology That Moves You Forward</title>
+  <style>
+    :root{--bg:#071326;--panel:#0d1d35;--panel2:#102440;--blue:#3b9cff;--cyan:#58d5ef;--white:#f4f8ff;--muted:#a9b9cf;--line:rgba(169,195,226,.16);--max:1160px}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,19,38,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}
+    .brandmark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#1659b8);font-size:17px;box-shadow:0 8px 28px #1674d944}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:700}
+    .navlinks{display:flex;align-items:center;gap:25px;color:#d4dfef;font-size:13px;font-weight:600}
+    .navlinks a:hover{color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#226bd1);color:white;font-weight:700;font-size:13px;border:1px solid transparent;box-shadow:0 8px 25px #2588ee30;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.outline{background:transparent;border-color:var(--line);box-shadow:none}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px;font-size:20px}
+    .hero{position:relative;overflow:hidden;padding:100px 0 86px;background:radial-gradient(ellipse at 82% 32%,#1557a333,transparent 37%),radial-gradient(ellipse at 12% 10%,#168bd51b,transparent 35%)}
+    .hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid #48a8ff22;border-radius:50%;right:-130px;top:45px;box-shadow:0 0 0 45px #48a8ff08,0 0 0 95px #48a8ff05;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(42px,5.7vw,70px);line-height:1.06;letter-spacing:-2.6px;margin:20px 0}
+    .gradient{background:linear-gradient(90deg,#fff,#66caff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:17px;color:var(--muted);max-width:610px;margin-bottom:30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-note{display:flex;gap:24px;margin-top:38px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+    .hero-note span:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:8px}
+    .visual{min-height:370px;position:relative;display:grid;place-items:center}
+    .orbit{width:310px;height:310px;border:1px solid #4da8ff55;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 80px #187be51c,inset 0 0 60px #187be512}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #4da8ff55;border-radius:50%;inset:28px}
+    .orbit:after{inset:65px;border-style:solid;border-color:#4da8ff30}
+    .core{width:130px;height:130px;border-radius:30px;background:linear-gradient(145deg,#164c89,#0c2445);border:1px solid #68caff77;display:grid;place-items:center;text-align:center;box-shadow:0 0 55px #228ff455;z-index:2}
+    .core b{font-size:30px;letter-spacing:2px}.core small{display:block;color:#a9dfff;font-size:9px;letter-spacing:2px}
+    .node{position:absolute;width:62px;height:62px;border:1px solid #64baff77;border-radius:18px;background:#102b4c;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #0005;z-index:3}
+    .n1{top:4px;left:124px}.n2{right:-4px;top:112px}.n3{right:36px;bottom:5px}.n4{left:34px;bottom:5px}.n5{left:-5px;top:112px}
+    .section{padding:86px 0}
+    .section.alt{background:#09182c}
+    .section-head{text-align:center;max-width:690px;margin:0 auto 44px}
+    .section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.2px;line-height:1.15;margin:13px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:linear-gradient(145deg,#10233d,#0b1a30);border:1px solid var(--line);border-radius:16px;padding:25px;transition:.25s;min-height:230px}
+    .card:hover{transform:translateY(-5px);border-color:#399bf877;box-shadow:0 18px 45px #0003}
+    .icon{width:48px;height:48px;border-radius:14px;background:#1b4773;color:#83d5ff;display:grid;place-items:center;font-size:23px;margin-bottom:19px}
+    .card h3{font-size:18px;margin:0 0 8px}
+    .card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+    .card ul{padding-left:17px;margin:0;color:#d4e1f1;font-size:12px;display:grid;gap:5px}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .about-panel{border:1px solid var(--line);border-radius:20px;padding:30px;background:linear-gradient(145deg,#102846,#0a192e);position:relative;overflow:hidden}
+    .about-panel:after{content:"BK";position:absolute;font-size:180px;font-weight:900;color:#fff05;right:-8px;bottom:-70px;line-height:1}
+    .statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+    .stat{padding:17px;border:1px solid var(--line);border-radius:12px;background:#07172b}
+    .stat b{display:block;font-size:21px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+    .about-copy h2{font-size:clamp(30px,4vw,42px);line-height:1.15;margin:13px 0}
+    .about-copy p{color:var(--muted);font-size:14px}
+    .ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;font-size:13px;color:#dce8f7}
+    .ticks span:before{content:"✓";color:var(--cyan);margin-right:9px}
+    .industries{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .industry{padding:19px 14px;text-align:center;background:#10223a;border:1px solid var(--line);border-radius:13px;font-size:13px;color:#dce8f7}
+    .industry span{display:block;font-size:25px;margin-bottom:8px}
+    .cta{padding:55px 0;background:linear-gradient(110deg,#123e70,#0c2b4c 55%,#10233b)}
+    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .cta h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 7px}.cta p{color:#c2d4e9;margin:0;font-size:14px}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+    .contact-info,.contact-form{background:#0e2038;border:1px solid var(--line);border-radius:16px;padding:27px}
+    .contact-info h3,.contact-form h3{margin-top:0}
+    .contact-line{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .contact-line b{display:block;color:white;margin-bottom:3px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    input,select,textarea{width:100%;padding:13px 14px;background:#08172a;border:1px solid #29415f;border-radius:8px;color:white;font:inherit;font-size:13px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+    textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+    form button{grid-column:1/-1;cursor:pointer}
+    .form-note{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
+    footer{padding:35px 0;background:#050e1c;border-top:1px solid var(--line)}
+    .footerrow{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    footer p,footer a{color:var(--muted);font-size:12px}
+    .footlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .notice{font-size:11px;color:#8095ae;margin-top:14px}
+    @media(max-width:850px){.navlinks{gap:14px}.navlinks a{font-size:11px}.hero-grid{gap:20px}.cards{grid-template-columns:repeat(2,1fr)}.about-grid{gap:25px}}
+    @media(max-width:650px){.container{width:min(100% - 30px,var(--max))}.nav{height:68px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#09182c;padding:18px 22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav .btn{display:none}.hero{padding:70px 0 60px}.hero-grid{grid-template-columns:1fr}.visual{min-height:300px;transform:scale(.85);margin:-5px 0}.orbit{width:280px;height:280px}.n1{left:109px}.section{padding:65px 0}.cards{grid-template-columns:1fr}.about-grid,.contact-grid{grid-template-columns:1fr}.industries{grid-template-columns:repeat(2,1fr)}.cta-inner{align-items:flex-start;flex-direction:column}.ticks{grid-template-columns:1fr}form{grid-template-columns:1fr}textarea,form button,.form-note{grid-column:1}.section-head{margin-bottom:30px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="BK Technologies home"><span class="brandmark">BK</span><span>BK TECHNOLOGIES<small>TECHNOLOGY SOLUTIONS</small></span></a>
+      <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Your technology partner</span>
+          <h1>Technology that moves your business <span class="gradient">forward.</span></h1>
+          <p class="lead">We bring together smart software, connected IoT systems, intelligent automation and cybersecurity to help organizations solve real-world challenges.</p>
+          <div class="actions"><a class="btn" href="#services">Explore our services ↗</a><a class="btn outline" href="#contact">Discuss a project</a></div>
+          <div class="hero-note"><span>Practical solutions</span><span>Business-focused</span><span>Security-minded</span></div>
+        </div>
+        <div class="visual" aria-label="Technology services illustration">
+          <div class="orbit"><div class="core"><div><b>BK</b><small>TECHNOLOGIES</small></div></div>
+            <div class="node n1">⌘</div><div class="node n2">⌁</div><div class="node n3">⚙</div><div class="node n4">▣</div><div class="node n5">◈</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="services">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">What we do</span><h2>Technology services built around your needs</h2><p>From your first website to connected systems and security improvements, explore the services BK Technologies is being built to deliver.</p></div>
+        <div class="cards">
+          <article class="card"><div class="icon">⌘</div><h3>Web Development</h3><p>Responsive, accessible digital experiences that help businesses build a strong online presence.</p><ul><li>Business and portfolio websites</li><li>E-commerce websites</li><li>Web applications and maintenance</li></ul></article>
+          <article class="card"><div class="icon">▣</div><h3>IT Solutions</h3><p>Practical technology support and infrastructure solutions for day-to-day business operations.</p><ul><li>IT consulting and support</li><li>Network and infrastructure solutions</li><li>Cloud and system support</li></ul></article>
+          <article class="card"><div class="icon">⌁</div><h3>IoT Solutions</h3><p>Connect devices and sensors to collect useful data, monitor environments and improve operations.</p><ul><li>Sensor and device integration</li><li>Monitoring dashboards</li><li>Connected-device prototypes</li></ul></article>
+          <article class="card"><div class="icon">▤</div><h3>Software Development</h3><p>Purpose-built software designed around your workflows, users and business goals.</p><ul><li>Custom business applications</li><li>Database-driven systems</li><li>Application integration</li></ul></article>
+          <article class="card"><div class="icon">⚙</div><h3>Automation</h3><p>Reduce repetitive work and streamline processes with connected tools and automated workflows.</p><ul><li>Workflow automation</li><li>Business process integration</li><li>Reporting and task automation</li></ul></article>
+          <article class="card"><div class="icon">◇</div><h3>Cybersecurity</h3><p>Build safer digital practices and improve awareness of common technology risks.</p><ul><li>Security reviews and assessments</li><li>Basic vulnerability assessments</li><li>Security awareness and guidance</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><span class="eyebrow">About BK Technologies</span><h2 style="font-size:31px;line-height:1.2;margin:17px 0">Ideas into reliable technology.</h2><p style="color:var(--muted);font-size:13px">A technology company in the making, based in Visakhapatnam, Andhra Pradesh.</p><div class="statrow"><div class="stat"><b>6</b><span>Core service areas</span></div><div class="stat"><b>1:1</b><span>Client-focused approach</span></div></div></div>
+        <div class="about-copy"><span class="eyebrow">Who we are</span><h2>Building useful technology for a connected world.</h2><p>BK Technologies is an emerging IT and technology solutions brand based in Visakhapatnam, Andhra Pradesh, India. Our focus is on understanding business needs and shaping practical solutions across web development, IT, IoT, software, automation and cybersecurity.</p><p>We aim to build lasting client relationships through clear communication, thoughtful engineering and solutions that can grow with the business.</p><div class="ticks"><span>Understand the problem</span><span>Plan the right solution</span><span>Build with purpose</span><span>Support the next step</span></div></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="industries">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Who we support</span><h2>Technology for a range of industries</h2><p>We welcome conversations with organizations looking to improve their digital systems and processes.</p></div>
+        <div class="industries">
+          <div class="industry"><span>✚</span>Healthcare</div><div class="industry"><span>▥</span>Education</div><div class="industry"><span>⚙</span>Manufacturing</div><div class="industry"><span>▣</span>Retail</div><div class="industry"><span>⇄</span>Logistics</div><div class="industry"><span>⌂</span>Real Estate</div><div class="industry"><span>◉</span>Startups</div><div class="industry"><span>▤</span>Small Businesses</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container cta-inner"><div><h2>Have a technology challenge?</h2><p>Tell us what you want to build, improve or secure. Let's explore the next step.</p></div><a class="btn" href="#contact">Start a conversation ↗</a></div></section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Get in touch</span><h2>Let's talk about your project</h2><p>Share a few details and the BK Technologies team can follow up once your business contact details are added.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>Contact information</h3><p style="color:var(--muted);font-size:13px">Contact BK Technologies in Visakhapatnam for project enquiries and service information.</p>
+            <div class="contact-line"><b>Location</b>Visakhapatnam, Andhra Pradesh, India</div>
+            <div class="contact-line"><b>Email</b><a href="mailto:bktechnologies047@gmail.com">bktechnologies047@gmail.com</a></div>
+            <div class="contact-line"><b>Phone</b><a href="tel:+919392832515">+91 93928 32515</a></div><div class="contact-line"><b>WhatsApp</b><a href="https://wa.me/919392832515" target="_blank" rel="noopener">Chat with BK Technologies ↗</a></div>
+            <div class="contact-line"><b>Business hours</b>By appointment</div>
+          </div>
+          <div class="contact-form"><h3>Send an enquiry</h3>
+            <form id="enquiry">
+              <input name="name" placeholder="Your name" aria-label="Your name" required>
+              <input name="business" placeholder="Company / organization" aria-label="Company or organization">
+              <input name="email" type="email" placeholder="Email address" aria-label="Email address" required>
+              <input name="phone" type="tel" placeholder="Phone number (optional)" aria-label="Phone number">
+              <select name="service" aria-label="Service interested in" required><option value="">Select a service</option><option>Web Development</option><option>IT Solutions</option><option>IoT Solutions</option><option>Software Development</option><option>Automation</option><option>Cybersecurity</option><option>Not sure yet</option></select>
+              <input name="budget" placeholder="Approx. budget (optional)" aria-label="Approximate budget">
+              <textarea name="message" placeholder="Tell us briefly about your requirement..." aria-label="Project details" required></textarea>
+              <button class="btn" type="submit">Send enquiry ↗</button>
+              <p class="form-note">Enquiries are saved securely. Email notifications require SMTP settings in the backend's .env file.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="footerrow"><a class="brand" href="#home"><span class="brandmark">BK</span><span>BK TECHNOLOGIES<small>TECHNOLOGY SOLUTIONS</small></span></a><div class="footlinks"><a href="#about">About</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div><p>© <span id="year"></span> BK Technologies. All rights reserved.</p></div><p class="notice">BK Technologies is presented here as an emerging business brand. Add verified contact details, legal business information, project examples and service credentials before public launch. Cybersecurity work should only be performed with explicit written authorization.</p></div></footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const nav = document.getElementById('navlinks');
+    menu.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiry').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+      const button = form.querySelector('button[type="submit"]');
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      try {
+        const apiBase = location.port === '5500' ? 'http://127.0.0.1:8000' : '';
+        const response = await fetch(`${apiBase}/api/enquiries`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error('The backend returned an invalid response. Run the FastAPI server at http://127.0.0.1:8000.');
+        }
+        if (!response.ok) throw new Error(result.detail || 'Could not submit enquiry.');
+        form.reset();
+        alert(result.email_sent
+          ? 'Thank you! Your enquiry was submitted and the email notification was sent.'
+          : `Your enquiry was saved, but the email notification was not sent. ${result.email_message || 'Check the backend SMTP settings.'}`);
+      } catch (error) {
+        const message = error instanceof TypeError && location.port === '5500'
+          ? 'Could not connect to the backend. Start it with "uvicorn main:app --reload" and try again.'
+          : error.message || 'Something went wrong. Please try again.';
+        alert(message);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
