@@ -161,3 +161,22 @@ The app sends an email notification to `ENQUIRY_TO_EMAIL` for each new enquiry. 
 - Use a managed database if you expect concurrent traffic or business-critical records.
 - Do not expose `/docs` publicly if you do not want the API schema public.
 - This starter is suitable for local development/testing; it is not a substitute for a production security review.
+
+
+## Deploy to Render
+
+This repository is structured with `main.py`, `requirements.txt`, and the `static/` folder at the repository root.
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+
+In Render → Settings → Environment, add these variables:
+- `APP_SECRET_KEY`: a newly generated random secret of at least 32 characters
+- `ADMIN_USERNAME`: your chosen admin username
+- `ADMIN_PASSWORD`: a unique password of at least 12 characters
+- `COOKIE_SECURE`: `true`
+- `SESSION_HOURS`: `8`
+
+Add SMTP variables only if email notifications are needed. Use a Gmail App Password, never your normal Gmail password. Do not commit `.env`, database files, or passwords to GitHub.
+
+The SQLite database on a free Render instance may not persist across redeploys/restarts. Use a persistent disk or managed database before relying on it for business enquiries.
