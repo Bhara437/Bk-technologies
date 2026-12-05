@@ -323,34 +323,31 @@ async def create_enquiry(payload: EnquiryIn):
         item["created_at"] = created_at
 
         conn.commit()
-
     # Send notification without blocking the event loop
     try:
-    sent, email_status = await asyncio.to_thread(
-        send_notification,
-        item
-    )
+        sent, email_status = await asyncio.to_thread(
+            send_notification,
+            item
+        )
+    except Exception:
+        sent = False
+        email_status = (
+            "Enquiry saved, but email notification failed. "
+            "Check Resend settings."
+        )
 
-except Exception:
-    sent = False
-    email_status = (
-        "Enquiry saved, but email notification failed. "
-        "Check Resend settings."
-    )
+        logger.exception(
+            "Email notification failed for enquiry %s",
+            item["id"]
+        )
 
-    logger.exception(
-        "Email notification failed for enquiry %s",
-        item["id"]
-    )
-
-return {
-    "success": True,
-    "id": item["id"],
-    "email_sent": sent,
-    "email_message": email_status,
-    "message": "Enquiry received."
-}
-
+    return {
+        "success": True,
+        "id": item["id"],
+        "email_sent": sent,
+        "email_message": email_status,
+        "message": "Enquiry received."
+    }
 
 # --------------------------------------------------
 # ADMIN LOGIN MODEL
