@@ -1,6 +1,8 @@
 import asyncio
 import hmac
-import json
+import smtplib
+import ssl
+from email.message import EmailMessage
 import logging
 import os
 import sqlite3
@@ -34,11 +36,12 @@ DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "bk_technologies.db"))
 SESSION_HOURS = int(os.getenv("SESSION_HOURS", "8"))
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
 
-RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
-RESEND_FROM_EMAIL = os.getenv(
-    "RESEND_FROM_EMAIL",
-    "onboarding@resend.dev"
-).strip()
+SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USE_SSL = os.getenv("SMTP_USE_SSL", "false").lower() == "true"
+SMTP_USERNAME = os.getenv("SMTP_USERNAME", "").strip()
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+EMAIL_FROM = os.getenv("EMAIL_FROM", SMTP_USERNAME).strip()
 ENQUIRY_TO_EMAIL = os.getenv(
     "ENQUIRY_TO_EMAIL",
     "bktechnologies047@gmail.com"
@@ -132,97 +135,64 @@ def startup():
 
 
 # --------------------------------------------------
-# RESEND EMAIL NOTIFICATION
+# --------------------------------------------------
+# SMTP EMAIL NOTIFICATION
 # --------------------------------------------------
 
 def send_notification(enquiry: dict):
 
-    api_key = os.getenv("RESEND_API_KEY", "").strip()
+    if not SMTP_HOST or not EMAIL_FROM or not ENQUIRY_TO_EMAIL:
+        logger.error("SMTP host, sender, or recipient is not configured.")
+        return False, "SMTP email settings are incomplete."
 
-    sender = os.getenv(
-        "RESEND_FROM_EMAIL",
-        "onboarding@resend.dev"
-    ).strip()
+    if bool(SMTP_USERNAME) != bool(SMTP_PASSWORD):
+        logger.error("Both SMTP_USERNAME and SMTP_PASSWORD must be configured.")
+        return False, "SMTP login settings are incomplete."
 
-    recipient = os.getenv(
-        "ENQUIRY_TO_EMAIL",
-        "bktechnologies047@gmail.com"
-    ).strip()
-
-    if not api_key:
-        logger.error("RESEND_API_KEY is not configured.")
-        return False, "Resend API key is missing."
-
-    if not sender or not recipient:
-        logger.error("Resend sender or recipient email is missing.")
-        return False, "Resend email settings are incomplete."
-
-    email_data = {
-        "from": sender,
-        "to": [recipient],
-        "reply_to": enquiry["email"],
-        "subject": f"New website enquiry: {enquiry['service']}",
-        "text": (
-            "A new enquiry was submitted on the BK Technologies website.\n\n"
-            f"Enquiry ID: {enquiry['id']}\n"
-            f"Name: {enquiry['name']}\n"
-            f"Business: {enquiry['business']}\n"
-            f"Email: {enquiry['email']}\n"
-            f"Phone: {enquiry['phone']}\n"
-            f"Service: {enquiry['service']}\n"
-            f"Budget: {enquiry['budget']}\n\n"
-            f"Message:\n{enquiry['message']}\n\n"
-            f"Submitted: {enquiry['created_at']}"
-        )
-    }
-
-    request = URLRequest(
-        "https://api.resend.com/emails",
-        data=json.dumps(email_data).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
-        },
-        method="POST"
+    message = EmailMessage()
+    message["From"] = EMAIL_FROM
+    message["To"] = ENQUIRY_TO_EMAIL
+    message["Reply-To"] = enquiry["email"]
+    message["Subject"] = f"New website enquiry: {enquiry['service']}"
+    message.set_content(
+        "A new enquiry was submitted on the BK Technologies website.\n\n"
+        f"Enquiry ID: {enquiry['id']}\n"
+        f"Name: {enquiry['name']}\n"
+        f"Business: {enquiry['business']}\n"
+        f"Email: {enquiry['email']}\n"
+        f"Phone: {enquiry['phone']}\n"
+        f"Service: {enquiry['service']}\n"
+        f"Budget: {enquiry['budget']}\n\n"
+        f"Message:\n{enquiry['message']}\n\n"
+        f"Submitted: {enquiry['created_at']}"
     )
 
     try:
-        with urlopen(request, timeout=20) as response:
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+        if SMTP_USE_SSL:
+            with smtplib.SMTP_SSL(
+                SMTP_HOST,
+                SMTP_PORT,
+                timeout=20,
+                context=ssl.create_default_context()
+            ) as smtp:
+                if SMTP_USERNAME:
+                    smtp.login(SMTP_USERNAME, SMTP_PASSWORD)
+                smtp.send_message(message)
+        else:
+            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
+                smtp.ehlo()
+                smtp.starttls(context=ssl.create_default_context())
+                smtp.ehlo()
+                if SMTP_USERNAME:
+                    smtp.login(SMTP_USERNAME, SMTP_PASSWORD)
+                smtp.send_message(message)
 
-        logger.info(
-            "Resend accepted email. ID: %s",
-            result.get("id")
-        )
-
+        logger.info("SMTP accepted email for enquiry %s", enquiry["id"])
         return True, "Email notification sent."
 
-    except HTTPError as exc:
-        error_details = exc.read().decode(
-            "utf-8",
-            errors="replace"
-        )
-
-        logger.error(
-            "Resend API error: %s",
-            error_details
-        )
-
-        return False, (
-            "Resend rejected the email. "
-            "Check API key, sender and recipient settings."
-        )
-
-    except (URLError, TimeoutError, OSError):
-        logger.exception("Could not connect to Resend API.")
-
-        return False, (
-            "Could not connect to Resend. "
-            "Please try again later."
-        )
-
+    except (smtplib.SMTPException, OSError, TimeoutError):
+        logger.exception("Could not send SMTP notification for enquiry %s", enquiry["id"])
+        return False, "Could not send the email notification. Check SMTP settings."
 
 # --------------------------------------------------
 # ADMIN AUTHENTICATION
@@ -284,7 +254,7 @@ def health():
     return {
         "status": "ok",
         "database": "configured",
-        "email_provider": "resend"
+        "email_provider": "smtp"
     }
 
 
@@ -333,7 +303,7 @@ async def create_enquiry(payload: EnquiryIn):
         sent = False
         email_status = (
             "Enquiry saved, but email notification failed. "
-            "Check Resend settings."
+            "Check SMTP settings."
         )
 
         logger.exception(
